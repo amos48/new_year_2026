@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #fff; }
+  50% { text-shadow: 0 0 25px #ff9800; }
+  100% { text-shadow: 0 0 5px #fff; }
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+@keyframes fire {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(10); opacity: 0; }
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #1a2a6c, #000);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 420px;
+  margin: 80px auto;
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(255,152,0,0.7);
+  animation: float 4s infinite;
+}
+h1 { animation: glow 2s infinite; }
+input, button {
+  width: 92%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+button {
+  background: linear-gradient(45deg, #ff9800, #ffd54f);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hidden { display: none; }
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  animation: fire 2s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music1" preload="auto"></audio>
+<audio id="music2" preload="auto"></audio>
+
+<div class="container" id="page1">
+  <h1>🎆 Happy New Year 2026 🎆</h1>
+  <p>Please enter your name and age</p>
+  <input type="text" id="name" placeholder="Your Name">
+  <input type="number" id="age" placeholder="Your Age">
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<div class="container hidden" id="page2">
+  <h1>✨ New Year Blessings ✨</h1>
+  <p id="message"></p>
+  <p>May the New Year bring you happiness, success, and good health.</p>
+  <p>🎉 Congratulations! You have entered the year 2026 🎉</p>
+  <button onclick="share()">📲 Share with Friends</button>
+</div>
+
+<script>
+function nextPage() {
+  const name = document.getElementById("name").value;
+  const age = document.getElementById("age").value;
+  if (!name || !age) {
+    alert("Please enter both your name and age.");
+    return;
+  }
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  document.getElementById("message").innerHTML =
+    "🎊 <b>" + name + "</b>, you have entered the year 2026 at the age of <b>" +
+    age + "</b>. May this year be full of blessings for you.";
+  const m1 = document.getElementById("music1");
+  const m2 = document.getElementById("music2");
+  m1.src = "music1.mp3";
+  m2.src = "music2.mp3";
+  m1.currentTime = 0;
+  m2.currentTime = 0;
+  m1.play().catch(() => {
+    alert("Tap once on the screen to enable sound");
+  });
+  m1.onended = () => m2.play();
+}
+for (let i = 0; i < 15; i++) {
+  const f = document.createElement("div");
+  f.className = "firework";
+  f.style.left = Math.random() * 100 + "%";
+  f.style.top = Math.random() * 100 + "%";
+  f.style.animationDelay = Math.random() * 2 + "s";
+  document.body.appendChild(f);
+}
+function share() {
+  const text =
+    "🎆 Happy New Year 2026 🎆\n\nCreate your personalized New Year wish here 👇\n\n" +
+    window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: "Happy New Year 2026", text: text });
+  } else {
+    alert("Please copy and share this link with your friends.");
+  }
+}
+</script>
+
+</body>
+</html>
